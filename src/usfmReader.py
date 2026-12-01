@@ -171,19 +171,15 @@ def parseString(s):
     return contents
 
 '''
-USFM markers that are not supported yet in this module:
+USFM markers that are not supported yet in this module: (as of 11/30/26)
 ~
 //
-ca ... ca*
-cd
 cd
 cls
 foca#
-fp
 fw ... fw*
 i#
 imte#
-ipr
 ipr
 jmp .. jmp*
 lf
@@ -199,9 +195,7 @@ ph#
 png .. png*
 po
 pr
-pr
 qd
-qt#-s\\* .. qt#-e\\*
 rb .. rb*
 rq ... rq*
 sts
