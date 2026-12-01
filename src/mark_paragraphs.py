@@ -103,10 +103,10 @@ class State:
         self.expectText = True
         self.needPmarker = 0
 
-    def addQ(self):
-        self.lastText = ''
-        self.expectText = True
-        self.needPmarker = 0
+    # def addQ(self):
+    #     self.lastText = ''
+    #     self.expectText = True
+    #     self.needPmarker = 0
 
     # Sets expectText and needPmarker to ensure that \p will follow any section marker
     # Do not use this method for \s5 markers.
@@ -377,7 +377,7 @@ def takeV(v):
             if punct and not isPoetryMark(pmark):
                 mayTerminateLastSentence(punct)
             if isPoetryMark(pmark) or not state.isMidSentence() or not sentence_sensitive:
-                state.usfm.writeUsfm(pmark)
+                state.usfm.writeUsfm(pmark if pmark != 'q' else 'q1')
                 state.addP(state.verse)
                 nChanges += 1
     # occasioned by chapter or section heading
