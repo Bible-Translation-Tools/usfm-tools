@@ -520,17 +520,22 @@ def change_floating_quotes(line, all):
     return line
 
 qrend_re = re.compile(r'(["\'’”»])\s*([,.?!،\u0964\u0965\u1361\u1362\u061F\u06D4])')
+closetrans = str.maketrans('\'"’”', '’”\'"')
 
 # Moves punctuation inside closing quote if that's how it is in source text.
 def change_quote_endings(s):
     qrend = qrend_re.search(s)
     if qrend:
         global sourcebook
+        qmark = qrend.group(1)
         src = sourcebook.getText(state.strChapter, state.strVerse) if sourcebook else ""
-        translation = qrend.group(1) + qrend.group(2)
-        reverse = qrend.group(2) + qrend.group(1)
-        if reverse in src and not translation in src:
-            s = s[:qrend.start(1)] + translation + s[qrend.end(2):]
+        translation = qmark + qrend.group(2)
+        if not translation in src:
+            reverse1 = qrend.group(2) + qmark
+            reverse2 = qrend.group(2) + qmark.translate(closetrans)
+            if reverse1 in src or reverse2 in src:
+                s = s[:qrend.start(1)] + reverse1 + s[qrend.end(2):]
+        qrend = qrend_re.search(s, qrend.end(2))
     return s
 
 chapstart_re = re.compile(r'(\\c|\\ca|\\cl|\\cp) ')

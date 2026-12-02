@@ -61,7 +61,7 @@ subs = [
     ("*​\u200b", "* "),    # (specific to Laotian)
 
 # Fix some quote marks
-    ("'''.", ".'\""),
+    # ("'''.", ".'\""), # now done in change_quote_endings()
     ("''''", "'\""),
     ("'''", "'\""),
     ("''", "\""),
@@ -92,8 +92,8 @@ subs = [
 	(".!", "!"),
 	("!.", "!"),
 	("?\".", "?\""),
-	("\".\n", ".\"\n"),
-	("'.\n", ".'\n"),
+	# ("\".\n", ".\"\n"),   # now done in change_quote_endings()
+	# ("'.\n", ".'\n"),   # now done in change_quote_endings()
 
 # Fix space before/after opening quote mark (but not straight quotes!)
 	(", “ ", ", “"),
