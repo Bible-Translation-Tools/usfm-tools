@@ -1115,8 +1115,9 @@ def context(text, start, end):
         s = text[start:end] if end >= start else text[start:]
     return s.strip()
 
-outsidequote_re = re.compile(r'([\'"’”»›][\.!])')   # Period or exclamation outside closing quote.
+outsidequote_re = re.compile(r'([\'"’”»›])([,.?!،\u0964\u0965\u1361\u1362\u061F\u06D4])')
 word_re = re.compile(r'(\w[^ «“‘]*)$')
+closetrans = str.maketrans('\'"’”', '’”\'"')
 
 # Finds the first word in the string with closing quote followed by punctuation.
 # Returns the word and the punctuation, or "" if not found.
@@ -1132,18 +1133,22 @@ def findOutsideQuote(text):
             word = wordre.group(1)
         if word and word[-1] == "'" and word in wordlist:
             ignore = True
-        elif sourcebook and sourceOutsideQuote():
-            ignore = True
+        elif not ignore and sourcebook:
+            qmark = bad.group(1)
+            translation = bad.group(0)
+            src = sourcebook.getText(state.chapter, state.verse)
+            if translation in src:
+                ignore = True
+            elif src:
+                reverse1 = bad.group(2) + qmark
+                reverse2 = bad.group(2) + qmark.translate(closetrans)
+                if not reverse1 in src and not reverse2 in src:
+                    ignore = True
         if not ignore and text[i+1:i+4] != "...":
             issue = word + text[i+1:i+2]
             break
         bad = outsidequote_re.search(text, bad.end())
     return issue
-
-# Returns True if the source text has sentence ending punctuation outside a closing quote.
-def sourceOutsideQuote():
-    sourcetext = sourcebook.getText(state.chapter, state.verse) if sourcebook else ""
-    return True if outsidequote_re.search(sourcetext) else False
 
 punctuation_re = re.compile(r'([.?!;:,][^\s\u200b\)\]\'"’”»›])')  # phrase ending punctuation that doesn't actually end the phrase
 # note: \u200b indicates word boundaries in scripts that do not use explicit spacing, but is used (seemingly incorrectly) like a space in Laotian
