@@ -1,5 +1,23 @@
 # Usfm Wizard Version history
 
+## 1.5.1 - 12/7/26
+* makeMetadata - save additional fields.
+* makeMetadata - improve defaults.
+* verifyMetadata - remove obsolete checks for checking_level and checking_entity.
+* txt2Usfm - support multi-line book titles.
+* txt2Usfm - strong validation of input and output folders before script is called.
+* verifyUsfm - rectify \b issues in all contexts.
+* verifyUsfm - stronger book title checking.
+* verifyUsfm - show more context with certain issues.
+* verifyUsfm - don't report punctuation after closing quote if it matches source text punctuation.
+* usfm_cleanup - move punctuation inside closing quote, contingent on source text.
+* usfm_cleanup - adjust spacing and punctuation around footnote tags to help PTXPrint format them correctly.
+* usfm_cleanup - improve support for Arabic punctuation.
+* mark_paragraphs - copy \q markers as \q1
+* GUI, and several modules - performance improvements.
+* all tools - remove obsolete config.ini sections and keys.
+* bug fixes and other minor improvements.
+
 ## 1.5 - 6/10/26
 * add buttons to jump directly to certain Wizard steps.
 * Make Metadata - a new Wizard step, rebuilds both manifest.yaml and metadata.json.

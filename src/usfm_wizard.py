@@ -37,7 +37,7 @@ from usx2usfm import main
 from verifyMetadata import main
 from word2text import main
 
-app_version = "1.5"
+app_version = "1.5.1"
 
 class UsfmWizard(tkinter.Tk):
     def __init__(self):
