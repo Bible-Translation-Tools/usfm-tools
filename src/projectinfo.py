@@ -135,6 +135,11 @@ class ProjectInfo:
         if not name and locale == 'en':
             name = self.languageInfo.getLanguageName()
         return name
+    def getLanguageDirection(self):
+        direction = self.burrito.getLanguageDirection()
+        if not direction:
+            direction = self.languageInfo.getLanguageDirection()
+        return direction
 
     # Overwrites the list of source translations
     def resetSources(self):

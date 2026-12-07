@@ -75,7 +75,7 @@ class MakeMetadata_Frame(g_step.Step_Frame):
         local_name_label.grid(row=4, column=4, sticky=E)
         local_name_entry = ttk.Entry(self, width=21, textvariable=self.localized_name)
         local_name_entry.grid(row=4, column=5, sticky=W)
-        tip = Hovertip(local_name_entry, hover_delay=500, text="(Optional) name of language in its own script")
+        tip = Hovertip(local_name_entry, hover_delay=500, text="Name of language in native script = National Name on PORT")
 
         work_dir_label = ttk.Label(self, text="Resource location:", width=17)
         work_dir_label.grid(row=5, column=1, sticky=W, pady=3)
@@ -257,7 +257,10 @@ class MakeMetadata_Frame(g_step.Step_Frame):
             language_code = g_util.get_language_code(dir)
             if language_code != self.language_code.get():   # to avoid xs callbacks
                 self.language_code.set(language_code)       # will invoke _onChangeLanguage
+
             pi = ProjectInfo(dir, language_code)
+            direction = pi.getLanguageDirection()
+            self.direction.set(direction if direction else 'ltr')
             language_name = pi.getLanguageName()
             if language_name != self.language_name_en.get():
                 self.language_name_en.set(language_name)
